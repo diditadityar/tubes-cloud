@@ -60,13 +60,17 @@ INSERT IGNORE INTO anggota (nama, nim, peran, username) VALUES
 
 -- Nama game dan harga di bawah ini hanya contoh, boleh diganti.
 INSERT IGNORE INTO game VALUES
-(1, 'Arena Satria', 'Permata', '#7a2e8e'),
-(2, 'Balap Kota',   'Koin',    '#b3261e'),
-(3, 'Kapal Harta',  'Emas',    '#0f6674'),
-(4, 'Kebun Pixel',  'Energi',  '#3b6b1f');
+(1, 'Mobile Legends', 'Diamond', '#7a2e8e'),
+(2, 'Valorant',       'Points',  '#b3261e'),
+(3, 'Free Fire',      'Diamond', '#0f6674'),
+(4, 'Roblox',         'Robux',   '#3b6b1f'),
+(5, 'PUBG Mobile',    'UC',      '#8a5200'),
+(6, 'eFootball',      'Coins',   '#23419b');
 
 INSERT IGNORE INTO paket (id, game_id, jumlah, harga, stok) VALUES
 (11,1,50,10000,NULL),(12,1,150,28000,NULL),(13,1,500,90000,NULL),(14,1,300,30000,10),
 (21,2,100,12000,NULL),(22,2,250,29000,NULL),(23,2,700,79000,NULL),
 (31,3,60,15000,NULL),(32,3,180,42000,NULL),(33,3,600,135000,NULL),
-(41,4,20,5000,NULL),(42,4,60,14000,NULL),(43,4,200,45000,NULL);
+(41,4,20,5000,NULL),(42,4,60,14000,NULL),(43,4,200,45000,NULL),
+(51,5,60,15000,NULL),(52,5,180,43000,NULL),(53,5,600,139000,NULL),
+(61,6,100,14000,NULL),(62,6,300,39000,NULL),(63,6,750,92000,NULL);

@@ -15,10 +15,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $salah = true;
 }
-atas('Login'); ?>
-<form method="post" class="panel sempit"><?= token() ?>
-<?php if ($salah): ?><p class="salah">Username atau password salah.</p><?php endif ?>
-<label>Username<input name="username" required autofocus autocomplete="username"></label>
-<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
-<button>Login</button></form>
+atas('Login', false); ?>
+<div class="dua"><form method="post"><h1>Login</h1><p>Masuk dulu untuk membuat pesanan.</p><?= token() ?>
+<?php if ($salah): ?><p class="salah" role="alert">Username atau password salah.</p><?php endif ?>
+<label class="kolom">Username<input name="username" required autofocus autocomplete="username"></label>
+<label class="kolom">Password<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="tombol penuh">Login</button></form>
+<div class="gelap"><div class="banner"><?= ikon('banner') ?></div></div></div>
 <?php bawah();

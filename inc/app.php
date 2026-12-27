@@ -75,33 +75,48 @@ function token(): string { return '<input type="hidden" name="token" value="' . 
 
 function rupiah($n): string { return 'Rp' . number_format((int) $n, 0, ',', '.'); }
 
-// Gambar sederhana untuk tiap game, dipilih dari id game.
-function ikon(int $id): string {
-    $bentuk = [
-        1 => '<path d="M32 8l20 8v14c0 13-8 21-20 26C20 51 12 43 12 30V16z"/><path d="M32 20v24M22 30h20" stroke-width="4"/>',
-        2 => '<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="6"/><path d="M10 32h16M38 32h16M32 38v16"/>',
-        3 => '<path d="M8 42h48l-7 12H15zM32 8v34M32 12l18 22H32M28 18L14 34h14"/>',
-        4 => '<path d="M32 56V30M32 38C18 38 12 30 12 18c12 0 20 6 20 20zM32 32c0-12 8-18 20-18 0 12-6 18-20 18z"/>',
-    ][$id] ?? '<circle cx="32" cy="32" r="20"/>';
-    return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' . $bentuk . '</svg>';
+// Cover game: taruh gambar di inc/cover/ dengan nama sesuai id game, misalnya 1.webp, 2.jpg, atau 3.png.
+// Isi gambar ditulis langsung di halaman (base64), jadi browser tidak meminta file terpisah ke load balancer.
+// Kalau gambarnya belum ada, yang tampil pola sederhana di atas warna game.
+// Selain id game, bisa juga dipanggil ikon('banner') untuk gambar inc/cover/banner.*
+function ikon(int|string $id): string {
+    foreach (['webp' => 'webp', 'jpg' => 'jpeg', 'png' => 'png'] as $akhiran => $jenis) {
+        $file = __DIR__ . "/cover/$id.$akhiran";
+        if (is_file($file)) return "<img alt=\"\" src=\"data:image/$jenis;base64," . base64_encode(file_get_contents($file)) . '">';
+    }
+    $pola = [
+        // batu permata
+        1 => '<path d="M0 0h200L0 160z" opacity=".1"/><path d="M60 95h80l25 35-65 80-65-80z" opacity=".9"/><path d="M60 95l15 35h50l15-35-40 35z" fill="#000" opacity=".18"/><path d="M75 130h50l-25 80z" fill="#000" opacity=".1"/><path d="M160 40l8 16-8 16-8-16zM35 50l6 12-6 12-6-12zM170 215l6 12-6 12-6-12z"/>',
+        // tumpukan koin
+        2 => '<circle cx="100" cy="135" r="130" opacity=".08"/><circle cx="100" cy="135" r="95" opacity=".1"/><g stroke="#000" stroke-opacity=".25" stroke-width="3"><ellipse cx="100" cy="190" rx="52" ry="18"/><ellipse cx="100" cy="170" rx="52" ry="18"/><ellipse cx="100" cy="150" rx="52" ry="18"/><ellipse cx="100" cy="130" rx="52" ry="18"/><ellipse cx="100" cy="110" rx="52" ry="18"/></g>',
+        // matahari dan ombak
+        3 => '<circle cx="100" cy="115" r="48" opacity=".9"/><circle cx="100" cy="115" r="75" opacity=".12"/><circle cx="100" cy="115" r="105" opacity=".1"/><path d="M0 150q25-20 50 0t50 0 50 0 50 0v120H0z" opacity=".35"/><path d="M0 185q25-20 50 0t50 0 50 0 50 0v90H0z" opacity=".4"/><path d="M0 222q25-20 50 0t50 0 50 0 50 0v60H0z" opacity=".6"/>',
+        // susunan kubus
+        4 => '<g><path d="M100 70l40 23-40 23-40-23z"/><path d="M60 93l40 23v46l-40-23z" opacity=".55"/><path d="M140 93l-40 23v46l40-23z" opacity=".3"/><path d="M60 139l40 23-40 23-40-23z"/><path d="M20 162l40 23v46l-40-23z" opacity=".55"/><path d="M100 162l-40 23v46l40-23z" opacity=".3"/><path d="M140 139l40 23-40 23-40-23z"/><path d="M100 162l40 23v46l-40-23z" opacity=".55"/><path d="M180 162l-40 23v46l40-23z" opacity=".3"/></g>',
+        // pegunungan
+        5 => '<circle cx="145" cy="75" r="24" opacity=".9"/><path d="M0 170l55-75 45 60 35-40 65 80v75H0z" opacity=".35"/><path d="M0 215l70-90 60 75 25-28 45 48v50H0z" opacity=".7"/><path d="M70 125l-23 30 13-4 10 9 11-9 12 3z"/>',
+        // lapangan bola dilihat dari atas
+        6 => '<path d="M0 0h40v270H0zM80 0h40v270H80zM160 0h40v270h-40z" opacity=".08"/><g fill="none" stroke="#fff" stroke-width="5" opacity=".85"><path d="M-5 135h210M55 0v45h90V0M55 270v-45h90v45"/><circle cx="100" cy="135" r="46"/></g><circle cx="100" cy="135" r="15"/>',
+    ][$id] ?? '<circle cx="100" cy="135" r="70" opacity=".3"/>';
+    return '<svg viewBox="0 0 200 270" preserveAspectRatio="xMidYMid slice" fill="#fff" aria-hidden="true">' . $pola . '</svg>';
 }
 
-function atas(string $judul): void {
+// $h1 = false dipakai halaman yang menulis judulnya sendiri.
+function atas(string $judul, bool $h1 = true): void {
     global $cfg;
     $u = $_SESSION['user'] ?? null;
     header('Cache-Control: no-store');
+    // Menandai menu halaman yang sedang dibuka.
+    $hal = basename($_SERVER['SCRIPT_NAME']);
+    $aktif = fn(string $file): string => $hal === $file ? ' aria-current="page"' : '';
     ?><!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= e($judul) ?> - <?= NAMA_TOKO ?></title><link rel="icon" href="data:,">
-<style><?php readfile(__DIR__ . '/style.css') ?></style></head><body>
-<header><div class="isi"><a class="merek" href="/"><?= NAMA_TOKO ?></a>
-<nav><a href="/">Game</a><a href="/pesanan.php">Pesanan</a><a href="/anggota.php">Kelompok</a>
-<?php if ($u): ?><form method="post" action="/logout.php"><?= token() ?><button class="link">Keluar</button></form><?php else: ?><a href="/login.php">Login</a><?php endif ?></nav>
-<span class="server s<?= e($cfg['server_id']) ?>">Server <?= e($cfg['server_id']) ?></span></div></header>
-<main class="isi"><h1><?= e($judul) ?></h1><?php
+<style><?php readfile(__DIR__ . '/style.css') ?></style></head><body class="hal-<?= basename($hal, '.php') ?>">
+<header><div class="isi"><a class="merek" href="/"><?php readfile(__DIR__ . '/cover/logo.svg') ?><?= NAMA_TOKO ?></a>
+<span class="server s<?= e($cfg['server_id']) ?>">Server <?= e($cfg['server_id']) ?></span>
+<nav><a href="/"<?= $hal === 'game.php' ? ' aria-current="true"' : $aktif('index.php') ?>>Game</a><a href="/pesanan.php"<?= $aktif('pesanan.php') ?>>Pesanan</a>
+<?php if ($u): ?><form method="post" action="/logout.php"><?= token() ?><button class="masuk">Keluar</button></form><?php else: ?><a class="masuk" href="/login.php"<?= $aktif('login.php') ?>>Login</a><?php endif ?></nav></div></header>
+<main class="isi"><?php if ($h1): ?><h1><?= e($judul) ?></h1><?php endif ?><?php
 }
-function bawah(): void {
-    global $cfg;
-    echo '</main><footer class="isi">Simulasi untuk Tugas Besar Komputasi Awan. Game, harga, dan pembayaran di web ini tidak asli.<br>'
-       . 'Halaman ini dijawab oleh server ' . e($cfg['server_id']) . ' (' . e(gethostname()) . ').</footer></body></html>';
-}
+function bawah(): void { echo '</main></body></html>'; }

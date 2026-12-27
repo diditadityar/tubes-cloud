@@ -2,7 +2,7 @@
 require __DIR__ . '/../inc/app.php'; mulai();
 $semua = db()->query('SELECT nama, nim, peran FROM anggota ORDER BY id')->fetchAll();
 atas('Anggota kelompok'); ?>
-<div class="gulir panel"><table><tr><th>Nama</th><th>NIM</th><th>Peran</th></tr>
-<?php foreach ($semua as $a): ?><tr><td><?= e($a['nama']) ?></td><td><?= e($a['nim'] ?? 'Belum diisi') ?></td><td><?= e($a['peran']) ?></td></tr><?php endforeach ?>
-</table></div>
+<div class="gulir"><table><thead><tr><th>Nama</th><th>NIM</th><th>Peran</th></tr></thead><tbody>
+<?php foreach ($semua as $a): ?><tr><td data-label="Nama"><?= e($a['nama']) ?></td><td data-label="NIM"><?= e($a['nim'] ?? 'Belum diisi') ?></td><td data-label="Peran"><?= e($a['peran']) ?></td></tr><?php endforeach ?>
+</tbody></table></div>
 <?php bawah();
