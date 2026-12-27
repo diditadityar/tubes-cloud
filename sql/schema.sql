@@ -50,13 +50,13 @@ CREATE TABLE IF NOT EXISTS sesi (
   diubah INT UNSIGNED NOT NULL
 );
 
--- Ganti NULL dengan NIM masing-masing, contoh: '1202230001'
+-- Data awal anggota dan NIM kelompok.
 INSERT IGNORE INTO anggota (nama, nim, peran, username) VALUES
-('Devrizal',               NULL, 'Aplikasi web',                'devrizal'),
-('Dinda Juniar',           NULL, 'Akun AWS dan jaringan',       'dinda'),
-('Didit Aditya Rahman',    NULL, 'Server web 1 dan 2',          'didit'),
-('Muhammad Syamsul Arifin',NULL, 'Load balancer dan pengujian', 'syamsul'),
-('Nabil Fikri Khaidar',    NULL, 'Server database',             'nabil');
+('Devrizal',                '102022400143', 'Aplikasi web',               'devrizal'),
+('Dinda Juniar',            '102022400023', 'Akun AWS dan jaringan',      'dinda'),
+('Didit Aditya Rahman',     '102022400066', 'Server web 1 dan 2',          'didit'),
+('Muhammad Syamsul Arifin', '102022400117', 'Load balancer dan pengujian', 'syamsul'),
+('Nabil Fikri Khaidar',     '102022430014', 'Server database',             'nabil');
 
 -- Nama game dan harga di bawah ini hanya contoh, boleh diganti.
 INSERT IGNORE INTO game VALUES
