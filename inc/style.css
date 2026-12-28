@@ -105,6 +105,7 @@ th,td{text-align:left;padding:14px 10px 14px 0;font-weight:500}th{font-weight:40
 td form{margin:0}td .tombol{min-height:44px;padding:8px 20px;margin-top:6px;font-size:14px;white-space:nowrap}
 .lunas,.tunggu{white-space:nowrap}.lunas::before,.tunggu::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#1abc9c}.tunggu::before{background:#febd57}
 .kosong{padding:48px 20px;border-radius:16px;text-align:center;background:#fff}.kosong p{margin-bottom:24px}.kosong h2{font-size:32px;margin:0 0 6px}
+@media(min-width:992px){.hal-anggota th,.hal-anggota td{padding-top:18px;padding-bottom:18px}.hal-anggota tbody td{border-top:1px solid #dfe3f0}}
 @media(max-width:991px){
 table,tbody,tr,td{display:block}thead{display:none}
 .gulir{padding:0;background:none}

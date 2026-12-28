@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS sesi (
 
 -- Data awal anggota dan NIM kelompok.
 INSERT IGNORE INTO anggota (nama, nim, peran, username) VALUES
-('Devrizal',                '102022400143', 'Aplikasi web',               'devrizal'),
+('Devrizal Maryuandi',      '102022400143', 'Aplikasi web',               'devrizal'),
 ('Dinda Juniar',            '102022400023', 'Akun AWS dan jaringan',      'dinda'),
 ('Didit Aditya Rahman',     '102022400066', 'Server web 1 dan 2',          'didit'),
 ('Muhammad Syamsul Arifin', '102022400117', 'Load balancer dan pengujian', 'syamsul'),
