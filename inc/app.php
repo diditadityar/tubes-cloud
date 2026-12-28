@@ -115,7 +115,7 @@ function atas(string $judul, bool $h1 = true): void {
 <style><?php readfile(__DIR__ . '/style.css') ?></style></head><body class="hal-<?= basename($hal, '.php') ?>">
 <header><div class="isi"><a class="merek" href="/"><?php readfile(__DIR__ . '/cover/logo.svg') ?><?= NAMA_TOKO ?></a>
 <span class="server s<?= e($cfg['server_id']) ?>">Server <?= e($cfg['server_id']) ?></span>
-<nav><a href="/"<?= $hal === 'game.php' ? ' aria-current="true"' : $aktif('index.php') ?>>Game</a><a href="/pesanan.php"<?= $aktif('pesanan.php') ?>>Pesanan</a>
+<nav><a href="/"<?= $hal === 'game.php' ? ' aria-current="true"' : $aktif('index.php') ?>>Game</a><a href="/pesanan.php"<?= $aktif('pesanan.php') ?>>Pesanan</a><a href="/anggota.php"<?= $aktif('anggota.php') ?>>Kelompok</a>
 <?php if ($u): ?><form method="post" action="/logout.php"><?= token() ?><button class="masuk">Keluar</button></form><?php else: ?><a class="masuk" href="/login.php"<?= $aktif('login.php') ?>>Login</a><?php endif ?></nav></div></header>
 <main class="isi"><?php if ($h1): ?><h1><?= e($judul) ?></h1><?php endif ?><?php
 }
